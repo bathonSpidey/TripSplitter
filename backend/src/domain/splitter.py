@@ -1,5 +1,5 @@
-from src.models.expense_share import ExpenseShare
-from src.models.money import Money
+from src.domain.expense_share import ExpenseShare
+from src.domain.money import Money
 
 
 class ExpenseSplitter:

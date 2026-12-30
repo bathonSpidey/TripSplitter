@@ -4,11 +4,11 @@ from datetime import date
 from src.database.connection import make_engine, make_sessions
 from src.database.sqlite_trip_repository import SqliteTripRepository
 from src.database.tables import UserTable
-from src.logic.add_expense import add_expense
-from src.models.expense import Expense
-from src.models.expense_share import ExpenseShare
-from src.models.money import Money
-from src.models.trip import Trip
+from src.application.add_expense import add_expense
+from src.domain.expense import Expense
+from src.domain.expense_share import ExpenseShare
+from src.domain.money import Money
+from src.domain.trip import Trip
 
 sessions = make_sessions(make_engine())
 trips = SqliteTripRepository(sessions)

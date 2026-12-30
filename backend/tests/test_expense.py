@@ -2,9 +2,9 @@ from datetime import date
 
 import pytest
 
-from src.models.expense import Expense
-from src.models.expense_status import ExpenseStatus
-from src.models.money import Money
+from src.domain.expense import Expense
+from src.domain.expense_status import ExpenseStatus
+from src.domain.money import Money
 
 
 def make_expense(**changes):

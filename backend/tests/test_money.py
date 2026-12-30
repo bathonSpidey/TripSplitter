@@ -1,6 +1,6 @@
 import pytest
 
-from src.models.money import Money
+from src.domain.money import Money
 
 
 def test_twelve_euros_seventy_four_is_1274_cents():

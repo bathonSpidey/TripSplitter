@@ -4,10 +4,10 @@ from datetime import date
 from sqlalchemy import delete, select
 
 from src.database.tables import ExpenseShareTable, ExpenseTable, TripTable
-from src.models.expense import Expense
-from src.models.expense_share import ExpenseShare
-from src.models.money import Money
-from src.models.trip import Trip
+from src.domain.expense import Expense
+from src.domain.expense_share import ExpenseShare
+from src.domain.money import Money
+from src.domain.trip import Trip
 
 
 class SqliteTripRepository:

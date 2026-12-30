@@ -1,4 +1,4 @@
-from src.models.trip_member import TripMember
+from src.domain.trip_member import TripMember
 
 
 def test_a_member_links_a_user_to_a_trip():

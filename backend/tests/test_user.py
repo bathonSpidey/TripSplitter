@@ -1,4 +1,4 @@
-from src.models.user import User
+from src.domain.user import User
 
 
 def test_user_keeps_its_details():

@@ -1,10 +1,10 @@
 from datetime import date
 
-from src.logic.balances import BalanceCalculator
-from src.logic.splitter import ExpenseSplitter
-from src.models.expense import Expense
-from src.models.money import Money
-from src.models.trip import Trip
+from src.domain.balances import BalanceCalculator
+from src.domain.splitter import ExpenseSplitter
+from src.domain.expense import Expense
+from src.domain.money import Money
+from src.domain.trip import Trip
 
 
 def trip_with_dinner():

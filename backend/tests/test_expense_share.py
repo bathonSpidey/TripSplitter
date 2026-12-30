@@ -1,5 +1,5 @@
-from src.models.expense_share import ExpenseShare
-from src.models.money import Money
+from src.domain.expense_share import ExpenseShare
+from src.domain.money import Money
 
 
 def test_a_share_says_who_owes_how_much():

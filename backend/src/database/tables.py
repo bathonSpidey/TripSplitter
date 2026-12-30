@@ -1,8 +1,8 @@
-"""The tables of our database. They live apart from src/models (the domain), which knows nothing about the database."""
+"""The tables of our database. They live apart from src/domain (the domain), which knows nothing about the database."""
 from sqlalchemy import CheckConstraint, ForeignKey, MetaData, Text
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
-from src.models.expense_status import ExpenseStatus
+from src.domain.expense_status import ExpenseStatus
 
 NAMES = {
     "pk": "pk_%(table_name)s",

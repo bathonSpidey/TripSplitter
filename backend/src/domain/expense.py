@@ -1,8 +1,8 @@
 from dataclasses import dataclass
 from datetime import date
 
-from src.models.expense_status import ExpenseStatus
-from src.models.money import Money
+from src.domain.expense_status import ExpenseStatus
+from src.domain.money import Money
 
 
 @dataclass

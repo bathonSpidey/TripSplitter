@@ -1,4 +1,4 @@
-from src.models.money import Money
+from src.domain.money import Money
 
 
 class BalanceCalculator:

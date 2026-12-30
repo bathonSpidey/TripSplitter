@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from src.models.money import Money
+from src.domain.money import Money
 
 
 @dataclass

@@ -1,7 +1,7 @@
 import pytest
 
-from src.logic.splitter import ExpenseSplitter
-from src.models.money import Money
+from src.domain.splitter import ExpenseSplitter
+from src.domain.money import Money
 
 
 def test_ninety_euros_split_in_three():

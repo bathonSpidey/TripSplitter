@@ -2,11 +2,11 @@ from datetime import date
 
 import pytest
 
-from src.logic.splitter import ExpenseSplitter
-from src.models.expense import Expense
-from src.models.expense_share import ExpenseShare
-from src.models.money import Money
-from src.models.trip import Trip
+from src.domain.splitter import ExpenseSplitter
+from src.domain.expense import Expense
+from src.domain.expense_share import ExpenseShare
+from src.domain.money import Money
+from src.domain.trip import Trip
 
 
 def prague():

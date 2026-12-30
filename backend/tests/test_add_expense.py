@@ -3,12 +3,12 @@ from unittest.mock import create_autospec
 
 import pytest
 
-from src.logic.add_expense import add_expense
-from src.logic.trip_repository import TripRepository
-from src.models.expense import Expense
-from src.models.expense_share import ExpenseShare
-from src.models.money import Money
-from src.models.trip import Trip
+from src.application.add_expense import add_expense
+from src.domain.trip_repository import TripRepository
+from src.domain.expense import Expense
+from src.domain.expense_share import ExpenseShare
+from src.domain.money import Money
+from src.domain.trip import Trip
 
 DINNER = Expense(1, 1, "Dinner", date(2026, 6, 14), 1, Money.parse("90", "EUR"))
 
