@@ -3,4 +3,4 @@ from src.database.sqlite_trip_repository import SqliteTripRepository
 
 trip = SqliteTripRepository(make_sessions(make_engine())).get(1)
 rob = [share for share in trip.shares if share.user_id == 2]
-print(trip.title, "- Rob owes", rob[0].amount)
+print(trip.destination, "- Rob owes", rob[0].amount)

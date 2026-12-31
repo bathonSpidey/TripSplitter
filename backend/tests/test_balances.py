@@ -8,7 +8,7 @@ from src.domain.trip import Trip
 
 
 def trip_with_dinner():
-    trip = Trip(id=1, title="Prague", base_currency="EUR")
+    trip = Trip(id=1, destination="Prague", base_currency="EUR")
     dinner = Expense(
         id=1,
         trip_id=1,

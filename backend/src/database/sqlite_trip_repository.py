@@ -16,7 +16,7 @@ class SqliteTripRepository:
 
     def save(self, trip):
         with self._sessions.begin() as session:  # all or nothing
-            session.merge(TripTable(id=trip.id, title=trip.title, base_currency=trip.base_currency))
+            session.merge(TripTable(id=trip.id, title=trip.destination, base_currency=trip.base_currency))
             _forget_expenses(session, trip.id)
             session.add_all(_expense_row(expense) for expense in trip.expenses)
             session.flush()  # the expenses must be there before their shares

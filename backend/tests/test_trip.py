@@ -10,7 +10,7 @@ from src.domain.trip import Trip
 
 
 def prague():
-    return Trip(id=1, title="Prague", base_currency="EUR")
+    return Trip(id=1, destination="Prague", base_currency="EUR")
 
 
 def dinner(currency="EUR"):
@@ -25,7 +25,7 @@ def dinner(currency="EUR"):
 
 
 def test_trip_keeps_its_details():
-    assert prague().title == "Prague"
+    assert prague().destination == "Prague"
     assert prague().base_currency == "EUR"
 
 
@@ -52,3 +52,7 @@ def test_a_negative_share_cannot_sneak_into_a_trip():
         too_much = ExpenseShare(1, 2, Money.parse("100", "EUR"))
         minus_ten = ExpenseShare(1, 3, Money.parse("-10", "EUR"))
         prague().add_expense(dinner(), [too_much, minus_ten])
+
+
+def test_a_trip_without_dates_has_no_last_day():
+    assert prague().end is None
