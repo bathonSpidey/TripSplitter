@@ -1,9 +1,11 @@
+from collections.abc import Sequence
+
 from src.domain.expense_share import ExpenseShare
 from src.domain.money import Money
 
 
 class ExpenseSplitter:
-    def split_equally(self, expense_id, total, user_ids):
+    def split_equally(self, expense_id: int, total: Money, user_ids: Sequence[int]) -> list[ExpenseShare]:
         if not user_ids:
             raise ValueError("nobody to split the bill between")
         each, leftover = divmod(total.cents, len(user_ids))
@@ -15,7 +17,7 @@ class ExpenseSplitter:
             shares.append(share)
         return shares
 
-    def split_individually(self, expense_id, amounts):
+    def split_individually(self, expense_id: int, amounts: dict[int, Money]) -> list[ExpenseShare]:
         return [
             ExpenseShare(expense_id, user_id, amount)
             for user_id, amount in amounts.items()

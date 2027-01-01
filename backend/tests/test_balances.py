@@ -7,8 +7,8 @@ from src.domain.money import Money
 from src.domain.trip import Trip
 
 
-def trip_with_dinner():
-    trip = Trip(id=1, destination="Prague", base_currency="EUR")
+def trip_with_dinner() -> tuple[Trip, Expense]:
+    trip = Trip(id=1, destination="Prague", base_currency="EUR", start=date(2026, 6, 12), days=4)
     dinner = Expense(
         id=1,
         trip_id=1,
@@ -22,7 +22,7 @@ def trip_with_dinner():
     return trip, dinner
 
 
-def test_the_payer_is_owed_what_the_others_owe():
+def test_the_payer_is_owed_what_the_others_owe() -> None:
     trip, _ = trip_with_dinner()
     assert BalanceCalculator().balances(trip) == {
         1: Money(6000, "EUR"),
@@ -31,7 +31,7 @@ def test_the_payer_is_owed_what_the_others_owe():
     }
 
 
-def test_a_disputed_expense_leaves_no_balance():
+def test_a_disputed_expense_leaves_no_balance() -> None:
     trip, dinner = trip_with_dinner()
     dinner.dispute()
     assert BalanceCalculator().balances(trip) == {}

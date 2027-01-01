@@ -55,6 +55,8 @@ class TripTable(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     title: Mapped[str] = mapped_column(Text)
     base_currency: Mapped[str] = mapped_column(Text)
+    start: Mapped[str] = mapped_column(Text)  # "2027-03-02"
+    days: Mapped[int]
 
 
 class TripMemberTable(Base):

@@ -1,10 +1,11 @@
 from src.domain.money import Money
+from src.domain.trip import Trip
 
 
 class BalanceCalculator:
-    def balances(self, trip):
+    def balances(self, trip: Trip) -> dict[int, Money]:
         nothing = Money(0, trip.base_currency)
-        result = {}
+        result: dict[int, Money] = {}
         counted = [e for e in trip.expenses if e.counts()]
         ids = [expense.id for expense in counted]
         for expense in counted:

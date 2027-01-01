@@ -9,11 +9,11 @@ from src.domain.money import Money
 from src.domain.trip import Trip
 
 
-def prague():
-    return Trip(id=1, destination="Prague", base_currency="EUR")
+def prague() -> Trip:
+    return Trip(id=1, destination="Prague", base_currency="EUR", start=date(2026, 6, 12), days=4)
 
 
-def dinner(currency="EUR"):
+def dinner(currency: str = "EUR") -> Expense:
     return Expense(
         id=1,
         trip_id=1,
@@ -24,35 +24,36 @@ def dinner(currency="EUR"):
     )
 
 
-def test_trip_keeps_its_details():
+def test_trip_keeps_its_details() -> None:
     assert prague().destination == "Prague"
     assert prague().base_currency == "EUR"
 
 
-def test_shares_must_add_up_to_the_amount():
+def test_shares_must_add_up_to_the_amount() -> None:
     one_euro = ExpenseShare(1, 2, Money.parse("1", "EUR"))
     with pytest.raises(ValueError):
         prague().add_expense(dinner(), [one_euro])
 
 
-def test_a_trip_only_takes_its_own_currency():
+def test_a_trip_only_takes_its_own_currency() -> None:
     francs = Money.parse("90", "CHF")
     shares = ExpenseSplitter().split_equally(1, francs, [1, 2, 3])
     with pytest.raises(ValueError):
         prague().add_expense(dinner("CHF"), shares)
 
 
-def test_there_is_no_window_into_a_trip():
+def test_there_is_no_window_into_a_trip() -> None:
     with pytest.raises(AttributeError):
         prague().expenses.append(dinner())
 
 
-def test_a_negative_share_cannot_sneak_into_a_trip():
+def test_a_negative_share_cannot_sneak_into_a_trip() -> None:
     with pytest.raises(ValueError):
         too_much = ExpenseShare(1, 2, Money.parse("100", "EUR"))
         minus_ten = ExpenseShare(1, 3, Money.parse("-10", "EUR"))
         prague().add_expense(dinner(), [too_much, minus_ten])
 
 
-def test_a_trip_without_dates_has_no_last_day():
-    assert prague().end is None
+def test_a_trip_always_has_dates() -> None:
+    with pytest.raises(TypeError):
+        Trip(1, "Prague", "EUR")

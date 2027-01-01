@@ -5,24 +5,26 @@ Split trip expenses between friends, fairly.
 
 ## Run it
 
-You need [uv](https://docs.astral.sh/uv/). Run these in the `backend` folder:
+You need [uv](https://docs.astral.sh/uv/). Run these in the `backend` folder, in this order, on a new database:
 
 ```
 uv run pytest
 uv run alembic upgrade head
 uv run python save_lobster.py
-uv run python show_lobster.py
-```
-
-`save_lobster.py` is meant to run once, on a new database.
-
-Episode 14 (single responsibility) adds creating a trip and adding friends. `who_pays.py`, `create_zurich.py` and `show_zurich.py` are demo scripts, not tests.
-The database does not store friends or dates yet, so `show_zurich.py` prints "None to None! 0 friends". We fix that next.
-
-The folders are now `src/domain` (objects and rules), `src/application` (what a user can do) and `src/database`. Episode 13 called them `models` and `logic`.
-
-```
-uv run python who_pays.py
 uv run python create_zurich.py
+uv run python register_byte.py
+uv run python invite_byte.py
 uv run python show_zurich.py
 ```
+
+These are demo scripts, not tests. Run each of the "save", "create", "register" and "invite" ones once.
+
+If your database is from Episode 14, its friends were never stored: run `uv run alembic upgrade head`, then `uv run python invite_friends.py`.
+
+## Episodes
+
+- **13, mocks:** `save_lobster.py` and `show_lobster.py`.
+- **14, single responsibility:** creating a trip and adding friends. `who_pays.py` now stops with "nobody can join twice", which is the fix working.
+- **15, dependency inversion:** `UserRepository` and `TripRepository` are the menus, the `Sqlite...` classes are the cooks. Only a user with an account can join a trip. Friends and dates are now stored, and every trip must have dates (see the migration in `backend/migrations/versions`).
+
+The folders are `src/domain` (objects and rules), `src/application` (what a user can do) and `src/database`.
