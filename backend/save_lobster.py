@@ -6,7 +6,7 @@ from src.database.sqlite_trip_repository import SqliteTripRepository
 from src.database.sqlite_user_repository import SqliteUserRepository
 from src.application.add_expense import add_expense
 from src.domain.expense import Expense
-from src.domain.expense_share import ExpenseShare
+from src.domain.individual_split import IndividualSplit
 from src.domain.money import Money
 from src.domain.trip import Trip
 from src.domain.user import User
@@ -24,6 +24,6 @@ for friend in [1, 2, 3]:
 trips.save(prague)
 
 dinner = Expense(1, 1, "Dinner", date(2026, 6, 14), 1, Money.parse("90", "EUR"))
-shares = [ExpenseShare(1, user, Money.parse(amount, "EUR")) for user, amount in [(2, "60"), (1, "26"), (3, "4")]]
-add_expense(trips, 1, dinner, shares)
+had = {2: Money.parse("60", "EUR"), 1: Money.parse("26", "EUR"), 3: Money.parse("4", "EUR")}
+add_expense(trips, 1, dinner, IndividualSplit(had))
 print("saved")

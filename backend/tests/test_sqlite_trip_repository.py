@@ -30,9 +30,11 @@ def sessions(tmp_path: Path) -> Iterator[sessionmaker[Session]]:
 ANNA, ROB, BEN = 1, 2, 3
 
 
-def lobster_night(payer: int = 1) -> Trip:
+def lobster_night() -> Trip:
     trip = Trip(1, "Prague", "EUR", date(2026, 6, 12), 4)
-    dinner = Expense(1, 1, "Dinner", date(2026, 6, 14), payer, Money.parse("90", "EUR"))
+    for friend in [1, 2, 3]:
+        trip.add_member(friend)
+    dinner = Expense(1, 1, "Dinner", date(2026, 6, 14), 1, Money.parse("90", "EUR"))
     shares = [ExpenseShare(1, user, Money.parse(amount, "EUR")) for user, amount in [(1, "26"), (2, "60"), (3, "4")]]
     trip.add_expense(dinner, shares)
     return trip
@@ -57,9 +59,11 @@ def test_saving_twice_does_not_make_two_dinners(sessions: sessionmaker[Session])
 
 def test_a_failed_save_leaves_nothing_behind(sessions: sessionmaker[Session]) -> None:
     trips = SqliteTripRepository(sessions)
+    trip = lobster_night()
+    trip.add_member(99)  # there is no user 99
 
     with pytest.raises(IntegrityError):
-        trips.save(lobster_night(payer=99))  # there is no user 99
+        trips.save(trip)
 
     with pytest.raises(LookupError):
         trips.get(1)

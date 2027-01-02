@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from src.domain.splitter import ExpenseSplitter
+from src.domain.equal_split import EqualSplit
 from src.domain.expense import Expense
 from src.domain.expense_share import ExpenseShare
 from src.domain.money import Money
@@ -10,7 +10,10 @@ from src.domain.trip import Trip
 
 
 def prague() -> Trip:
-    return Trip(id=1, destination="Prague", base_currency="EUR", start=date(2026, 6, 12), days=4)
+    trip = Trip(id=1, destination="Prague", base_currency="EUR", start=date(2026, 6, 12), days=4)
+    for friend in [1, 2, 3]:
+        trip.add_member(friend)
+    return trip
 
 
 def dinner(currency: str = "EUR") -> Expense:
@@ -37,7 +40,7 @@ def test_shares_must_add_up_to_the_amount() -> None:
 
 def test_a_trip_only_takes_its_own_currency() -> None:
     francs = Money.parse("90", "CHF")
-    shares = ExpenseSplitter().split_equally(1, francs, [1, 2, 3])
+    shares = EqualSplit([1, 2, 3]).shares(1, francs)
     with pytest.raises(ValueError):
         prague().add_expense(dinner("CHF"), shares)
 

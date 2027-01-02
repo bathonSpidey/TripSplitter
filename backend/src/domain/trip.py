@@ -38,6 +38,11 @@ class Trip:
         return tuple(self._shares)
 
     def add_expense(self, expense: Expense, shares: list[ExpenseShare]) -> None:
+        if expense.trip_id != self.id:
+            raise ValueError("this bill belongs to another trip")
+        for friend in [expense.paid_by, *(share.user_id for share in shares)]:
+            if friend not in self._members:
+                raise ValueError(f"{friend} is not on this trip")
         if expense.amount.currency != self.base_currency:
             raise ValueError(f"this trip only takes {self.base_currency}")
         if not expense.is_covered_by(shares):

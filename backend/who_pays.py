@@ -5,7 +5,7 @@ from unittest.mock import create_autospec
 from src.application.add_member import add_member
 from src.application.create_trip import create_trip
 from src.domain.money import Money
-from src.domain.splitter import ExpenseSplitter
+from src.domain.equal_split import EqualSplit
 from src.domain.trip_repository import TripRepository
 from src.domain.user import User
 from src.domain.user_repository import UserRepository
@@ -22,5 +22,5 @@ add_member(trips, users, 2, BEN)
 add_member(trips, users, 2, ROB)  # did it work? tap again
 
 dinner = Money.parse("90", "CHF")
-for share in ExpenseSplitter().split_equally(1, dinner, zurich.members):
+for share in EqualSplit(zurich.members).shares(1, dinner):
     print("friend", share.user_id, "owes", share.amount)
